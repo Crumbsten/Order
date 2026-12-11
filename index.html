@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pesan di Meja – Crumbsten Bakery</title>
+<meta name="claude:search" content="Aplikasi pesan makanan dan minuman dari meja untuk Crumbsten Bakery. Pelanggan scan QR, jelajahi banner promo, menu best seller, paket hemat, roti, kue, dan minuman, cari menu, tulis catatan per item, lalu kirim pesanan lewat WhatsApp. Tampilan hangat krem dan oranye.">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8ef;--surface:#fff;--text:#3a2418;--muted:#7a5e4d;--accent:#c2692b;--soft:#f3d9b8;--line:#ecd9c3;color-scheme:light;box-sizing:border-box}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg);color:var(--text);font-family:'Nunito',system-ui,sans-serif}
+body{max-width:480px;margin:0 auto;min-height:100vh;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px));box-shadow:0 0 0 1px var(--line);overflow-x:hidden}
+header{padding:calc(16px + env(safe-area-inset-top,0px)) 18px 14px;background:linear-gradient(160deg,#f3d9b8,#f9e8d0)}
+header h1{font-family:'Fraunces',Georgia,serif;font-size:1.45rem}
+header p{color:var(--muted);font-size:.85rem}
+.badge{display:inline-block;margin-top:8px;background:var(--accent);color:#fff;padding:4px 12px;border-radius:999px;font-weight:800;font-size:.8rem}
+.search{margin-top:12px;position:relative}
+.search input{width:100%;border:2px solid var(--line);border-radius:14px;padding:11px 12px 11px 38px;font:inherit;background:var(--surface);color:var(--text)}
+.search span{position:absolute;left:12px;top:10px}
+.slides{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 18px 4px;scrollbar-width:none}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:none;width:86%;scroll-snap-align:center;border-radius:20px;padding:18px;color:#fff;cursor:pointer;min-height:112px;position:relative;overflow:hidden}
+.slide b{font-family:'Fraunces',Georgia,serif;font-size:1.15rem;display:block}
+.slide span{font-size:.82rem;opacity:.95}
+.slide i{position:absolute;right:10px;bottom:-8px;font-size:4.4rem;font-style:normal;opacity:.9}
+.s1{background:linear-gradient(135deg,#c2692b,#e8934a)}.s2{background:linear-gradient(135deg,#8a4b2a,#b8744a)}.s3{background:linear-gradient(135deg,#d9822b,#f0b45c)}
+.tabs{display:flex;gap:8px;padding:12px 18px;position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line);overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--surface);color:var(--muted);font:700 .88rem 'Nunito',sans-serif;cursor:pointer;transition:.2s}
+.tab.on{background:var(--accent);border-color:var(--accent);color:#fff;transform:scale(1.05)}
+.sec{font-family:'Fraunces',Georgia,serif;font-size:1.15rem;margin:18px 18px 8px}
+.bs{display:flex;gap:12px;overflow-x:auto;padding:4px 18px 8px;scrollbar-width:none}
+.bs::-webkit-scrollbar{display:none}
+.bc{flex:none;width:136px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:10px;text-align:center;cursor:pointer;position:relative}
+.bc .em{width:100%;height:80px;font-size:2.8rem;margin-bottom:6px}
+.bc h3{font-size:.88rem}
+.bc .price{font-size:.85rem}
+.bc .fire{position:absolute;top:6px;left:6px;background:var(--accent);color:#fff;font-size:.65rem;font-weight:800;padding:2px 8px;border-radius:999px;z-index:1}
+.grid{padding:0 18px;display:grid;gap:12px}
+.item{display:flex;gap:12px;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px;cursor:pointer;animation:up .45s both;transition:transform .15s}
+.item:active{transform:scale(.98)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.em{font-size:2.3rem;width:66px;height:66px;display:grid;place-items:center;background:var(--soft);border-radius:16px;flex:none}
+.c-Paket{background:linear-gradient(135deg,#f9d9b0,#f3b97a);font-size:1.6rem;white-space:nowrap;letter-spacing:1px}.c-Kue{background:linear-gradient(135deg,#fbd8d8,#f4b9b9)}.c-Minuman{background:linear-gradient(135deg,#e6dcc8,#cfb99a)}
+.info{flex:1}
+.info h3{font-size:1rem}
+.info p{color:var(--muted);font-size:.78rem}
+.price{font-weight:800;color:var(--accent);margin-top:2px}
+.tag{display:inline-block;font-size:.62rem;font-weight:800;background:var(--soft);color:var(--accent);padding:2px 8px;border-radius:999px;vertical-align:middle;margin-left:4px}
+.add{background:var(--accent);color:#fff;border:0;border-radius:12px;width:38px;height:38px;font-size:1.4rem;font-weight:700;cursor:pointer}
+.empty{text-align:center;color:var(--muted);padding:30px 0}
+.bar{position:fixed;left:50%;transform:translateX(-50%);bottom:0;width:100%;max-width:480px;padding:12px 18px calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg);border-top:1px solid var(--line);z-index:10}
+.bar button,.btn{width:100%;background:var(--accent);color:#fff;border:0;border-radius:14px;padding:14px;font:800 1rem 'Nunito',sans-serif;display:flex;justify-content:space-between;cursor:pointer}
+.bar button.pop{animation:pop .4s}
+@keyframes pop{40%{transform:scale(1.04)}}
+.btn{justify-content:center}.btn:disabled{opacity:.5}
+.toast{position:fixed;left:50%;bottom:calc(88px + env(safe-area-inset-bottom,0px));transform:translate(-50%,20px);background:#3a2418;color:#fff;padding:9px 18px;border-radius:999px;font-weight:700;font-size:.85rem;opacity:0;transition:.3s;z-index:30;pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.ov{position:fixed;inset:0;background:rgba(58,36,24,.5);z-index:20;display:none;align-items:flex-end;justify-content:center}
+.ov.on{display:flex}
+.sheet{background:var(--bg);width:100%;max-width:480px;max-height:90vh;overflow:auto;border-radius:24px 24px 0 0;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));animation:up .3s}
+.sheet h2{font-family:'Fraunces',Georgia,serif;font-size:1.3rem;margin-bottom:2px}
+.sheet .dd{color:var(--muted);font-size:.85rem}
+label{display:block;font-weight:700;font-size:.85rem;margin:14px 0 6px}
+textarea,input{width:100%;border:2px solid var(--line);border-radius:12px;padding:10px;font:inherit;background:var(--surface);color:var(--text)}
+textarea{resize:none;height:66px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1.5px solid var(--line);background:var(--surface);color:var(--muted);padding:5px 11px;border-radius:999px;font:600 .78rem 'Nunito',sans-serif;cursor:pointer}
+.chip.on{background:var(--soft);border-color:var(--accent);color:var(--accent)}
+.ups{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none}
+.up{flex:none;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:8px 12px;text-align:center;font:700 .78rem 'Nunito',sans-serif;color:var(--text);cursor:pointer}
+.up small{display:block;color:var(--accent)}
+.up.done{background:var(--soft);border-color:var(--accent)}
+.qty{display:flex;align-items:center;gap:14px;margin:12px 0}
+.qty button{width:36px;height:36px;border-radius:50%;border:2px solid var(--accent);background:var(--surface);color:var(--accent);font-size:1.2rem;font-weight:800;cursor:pointer}
+.qty b{min-width:24px;text-align:center;font-size:1.1rem}
+.line{display:flex;gap:10px;padding:12px 0;border-bottom:1px solid var(--line)}
+.line .d{flex:1}
+.line small{display:block;color:var(--muted);font-size:.78rem;margin-top:2px}
+.line .q{display:flex;align-items:center;gap:8px}
+.line .q button{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--accent);background:var(--surface);color:var(--accent);font-weight:800;cursor:pointer}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:1.1rem;margin:16px 0 12px}
+.x{float:right;background:none;border:0;font-size:1.6rem;color:var(--muted);cursor:pointer}
+</style>
+</head>
+<body>
+<header>
+  <h1>Crumbsten Bakery 🥐</h1>
+  <p>Hangat dari oven, siap diantar ke mejamu.</p>
+  <span class="badge" id="mejaBadge"></span>
+  <div class="search"><span>🔍</span><input id="q" placeholder="Cari roti, kue, atau minuman..."></div>
+</header>
+<div class="slides" id="slides">
+  <div class="slide s1" data-cat="Roti"><b>🔥 Baru keluar oven</b><span>Croissant dan roti hangat<br>setiap hari</span><i>🥐</i></div>
+  <div class="slide s2" data-cat="Paket"><b>🎁 Paket Hemat</b><span>Roti + minuman favorit,<br>lebih hemat berdua</span><i>☕</i></div>
+  <div class="slide s3" data-cat="Kue"><b>🎂 Manis untuk hari ini</b><span>Cake, brownies, dan cookies<br>lembut</span><i>🍰</i></div>
+</div>
+<div class="tabs" id="tabs"></div>
+<div id="list"></div>
+
+<div class="toast" id="toast"></div>
+<div class="bar"><button id="cartBtn"><span id="cartCount">Keranjang kosong</span><span id="cartTotal"></span></button></div>
+
+<div class="ov" id="ovItem"><div class="sheet">
+  <button class="x" data-close>×</button>
+  <h2 id="iName"></h2><div class="dd" id="iDesc"></div><div class="price" id="iPrice"></div>
+  <div class="qty"><button id="iMin">−</button><b id="iQty">1</b><button id="iPlus">+</button></div>
+  <label>Catatan untuk menu ini</label>
+  <textarea id="iNote" placeholder="Contoh: tanpa gula, es sedikit, dipanaskan"></textarea>
+  <div class="chips" id="chips"></div>
+  <label>Lengkapi pesananmu 😋</label>
+  <div class="ups" id="ups"></div>
+  <br><button class="btn" id="iAdd">Tambah ke keranjang</button>
+</div></div>
+
+<div class="ov" id="ovCart"><div class="sheet">
+  <button class="x" data-close>×</button>
+  <h2>Keranjang</h2>
+  <div id="cartLines"></div>
+  <div class="tot"><span>Total</span><span id="cTot"></span></div>
+  <label>Nomor meja</label><input id="meja" inputmode="numeric" placeholder="Contoh: 5">
+  <label>Nama pemesan</label><input id="nama" placeholder="Nama kamu">
+  <br><br><button class="btn" id="send">Kirim Pesanan via WhatsApp</button>
+</div></div>
+
+<script>
+var WA="6289617791719";
+var MENU=[
+{c:"Paket",n:"Paket Sarapan",e:"🥐☕",p:30000,d:"Croissant + Kopi Susu",t:"Hemat"},
+{c:"Paket",n:"Paket Manis",e:"🍰🍵",p:48000,d:"Cheesecake + Matcha Latte",t:"Hemat"},
+{c:"Paket",n:"Paket Santai",e:"🍪🍫",p:28000,d:"2 Cookies + Cokelat Dingin",t:"Hemat"},
+{c:"Roti",n:"Croissant",e:"🥐",p:18000,d:"Berlapis, renyah, harum mentega",t:"Best Seller"},
+{c:"Roti",n:"Roti Sobek Cokelat",e:"🍞",p:15000,d:"Lembut dengan isian cokelat"},
+{c:"Roti",n:"Roti Keju",e:"🧀",p:14000,d:"Gurih keju melimpah"},
+{c:"Roti",n:"Pain au Chocolat",e:"🥖",p:22000,d:"Pastry cokelat renyah",t:"Baru"},
+{c:"Roti",n:"Donat Gula",e:"🍩",p:10000,d:"Empuk, manis pas"},
+{c:"Kue",n:"Brownies",e:"🍫",p:20000,d:"Fudgy, cokelat pekat",t:"Best Seller"},
+{c:"Kue",n:"Cheesecake",e:"🍰",p:28000,d:"Lembut dan creamy"},
+{c:"Kue",n:"Red Velvet",e:"🎂",p:30000,d:"Lembut dengan cream cheese",t:"Baru"},
+{c:"Kue",n:"Cookies",e:"🍪",p:12000,d:"Renyah, choco chip"},
+{c:"Minuman",n:"Kopi Susu",e:"☕",p:18000,d:"Espresso, susu, gula aren",t:"Best Seller"},
+{c:"Minuman",n:"Americano",e:"🫖",p:15000,d:"Kopi hitam tegas"},
+{c:"Minuman",n:"Matcha Latte",e:"🍵",p:24000,d:"Matcha creamy",t:"Baru"},
+{c:"Minuman",n:"Teh Lemon",e:"🍋",p:12000,d:"Segar dan ringan"},
+{c:"Minuman",n:"Cokelat",e:"🥤",p:20000,d:"Cokelat panas atau dingin"}
+];
+var TABS=[["Semua","✨"],["Paket","🎁"],["Roti","🥐"],["Kue","🍰"],["Minuman","☕"]];
+var Q1=["Dipanaskan","Dibungkus","Dipotong","Tanpa kacang"],Q2=["Kurangi manis","Tanpa es","Es sedikit","Panas"];
+var cart=[],cat="Semua",cur=null,qty=1,done={},tt;
+var $=function(i){return document.getElementById(i)};
+function rp(n){return "Rp"+n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,".")}
+function esc(s){var d=document.createElement("div");d.textContent=s;return d.innerHTML}
+function toast(t){var e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){e.classList.remove("on")},1400)}
+
+var meja=new URLSearchParams(location.search).get("meja")||((location.hash.match(/^#meja-(\d+)/)||[])[1])||"";
+meja=meja.replace(/[^0-9A-Za-z]/g,"").slice(0,6);
+$("mejaBadge").textContent=meja?"Meja "+meja:"Isi nomor meja saat checkout";
+$("meja").value=meja;
+
+function tabs(){$("tabs").innerHTML=TABS.map(function(t){return '<button class="tab'+(t[0]===cat?' on':'')+'" data-cat="'+t[0]+'">'+t[1]+' '+t[0]+'</button>'}).join("")}
+var k=0;
+function card(m){var i=MENU.indexOf(m);return '<div class="item" data-i="'+i+'" style="animation-delay:'+(k++*40)+'ms"><div class="em c-'+m.c+'">'+m.e+'</div><div class="info"><h3>'+m.n+(m.t?'<span class="tag">'+m.t+'</span>':'')+'</h3><p>'+m.d+'</p><div class="price">'+rp(m.p)+'</div></div><button class="add" aria-label="Tambah">+</button></div>'}
+function list(){
+  k=0;var q=$("q").value.toLowerCase().trim(),h="";
+  if(q){
+    var r=MENU.filter(function(m){return (m.n+" "+m.d+" "+m.c).toLowerCase().indexOf(q)>-1});
+    h=r.length?'<div class="grid" style="margin-top:14px">'+r.map(card).join("")+'</div>':'<div class="empty">Menu tidak ditemukan 🥲</div>';
+  }else if(cat==="Semua"){
+    h='<h4 class="sec">🔥 Paling Favorit</h4><div class="bs">'+MENU.filter(function(m){return m.t==="Best Seller"}).map(function(m){return '<div class="bc" data-i="'+MENU.indexOf(m)+'"><span class="fire">Best Seller</span><div class="em c-'+m.c+'">'+m.e+'</div><h3>'+m.n+'</h3><div class="price">'+rp(m.p)+'</div></div>'}).join("")+'</div>';
+    [["Paket","🎁 Paket Hemat"],["Roti","🥐 Roti"],["Kue","🍰 Kue"],["Minuman","☕ Minuman"]].forEach(function(s){
+      h+='<h4 class="sec">'+s[1]+'</h4><div class="grid">'+MENU.filter(function(m){return m.c===s[0]}).map(card).join("")+'</div>';
+    });
+  }else h='<div class="grid" style="margin-top:14px">'+MENU.filter(function(m){return m.c===cat}).map(card).join("")+'</div>';
+  $("list").innerHTML=h;
+}
+function bar(){var n=0,t=0;cart.forEach(function(l){n+=l.q;t+=l.q*l.p});$("cartCount").textContent=n?"🛒 "+n+" item":"Keranjang kosong";$("cartTotal").textContent=n?rp(t):"";return t}
+function lines(){
+  var t=bar();
+  $("cartLines").innerHTML=cart.length?cart.map(function(l,i){return '<div class="line"><div class="d"><b>'+esc(l.n)+'</b><small>'+rp(l.p)+'</small>'+(l.note?'<small>📝 '+esc(l.note)+'</small>':'')+'</div><div class="q"><button data-m="'+i+'">−</button><b>'+l.q+'</b><button data-p="'+i+'">+</button></div></div>'}).join(""):'<div class="empty">Belum ada pesanan 🥐</div>';
+  $("cTot").textContent=rp(t);$("send").disabled=!cart.length;
+}
+function addCart(m,q,note){
+  var f=cart.filter(function(l){return l.n===m.n&&l.note===note})[0];
+  if(f)f.q+=q;else cart.push({n:m.n,p:m.p,q:q,note:note});
+  lines();var b=$("cartBtn");b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");
+}
+function chips(){
+  var q=cur&&cur.c==="Minuman"?Q2:Q1,note=$("iNote").value;
+  $("chips").innerHTML=q.map(function(x){return '<button class="chip'+(note.indexOf(x)>-1?' on':'')+'" data-q="'+x+'">'+x+'</button>'}).join("");
+}
+function ups(){
+  var o=MENU.filter(function(m){return m!==cur&&m.c!=="Paket"&&(cur.c==="Minuman"?m.c!=="Minuman":m.c==="Minuman"||m.c==="Kue"&&cur.c!=="Kue")}).slice(0,5);
+  $("ups").innerHTML=o.map(function(m){var i=MENU.indexOf(m);return '<button class="up'+(done[i]?' done':'')+'" data-u="'+i+'">'+m.e+' '+m.n+'<small>'+(done[i]?'✓ Ditambah':'+ '+rp(m.p))+'</small></button>'}).join("");
+}
+function openItem(i){
+  cur=MENU[i];qty=1;done={};
+  $("iName").textContent=cur.e+" "+cur.n;$("iDesc").textContent=cur.d;$("iPrice").textContent=rp(cur.p);
+  $("iQty").textContent=1;$("iNote").value="";chips();ups();$("ovItem").classList.add("on");
+}
+function close(){$("ovItem").classList.remove("on");$("ovCart").classList.remove("on")}
+
+document.addEventListener("click",function(e){
+  var t=e.target,el;
+  if(t.classList.contains("ov")||t.closest("[data-close]"))close();
+  else if(el=t.closest("[data-cat]")){cat=el.dataset.cat;$("q").value="";tabs();list();window.scrollTo({top:el.classList.contains("slide")?200:0,behavior:"smooth"})}
+  else if(el=t.closest("[data-u]")){var i=+el.dataset.u;addCart(MENU[i],1,"");done[i]=1;ups();toast("✓ "+MENU[i].n+" ditambahkan")}
+  else if(el=t.closest("[data-q]")){
+    var v=$("iNote").value,q=el.dataset.q;
+    $("iNote").value=v.indexOf(q)>-1?v.replace(q,"").replace(/,\s*,/g,",").replace(/^[,\s]+|[,\s]+$/g,""):(v?v+", ":"")+q;chips();
+  }
+  else if(el=t.closest("[data-m]")){var l=cart[+el.dataset.m];l.q--;if(!l.q)cart.splice(+el.dataset.m,1);lines()}
+  else if(el=t.closest("[data-p]")){cart[+el.dataset.p].q++;lines()}
+  else if(el=t.closest("[data-i]"))openItem(+el.dataset.i);
+});
+$("q").addEventListener("input",list);
+$("iNote").addEventListener("input",chips);
+$("iMin").onclick=function(){if(qty>1)$("iQty").textContent=--qty};
+$("iPlus").onclick=function(){$("iQty").textContent=++qty};
+$("iAdd").onclick=function(){addCart(cur,qty,$("iNote").value.trim());close();toast("🎉 "+cur.n+" masuk keranjang")};
+$("cartBtn").onclick=function(){lines();$("ovCart").classList.add("on")};
+$("send").onclick=function(){
+  var m=$("meja").value.trim();
+  if(!m){$("meja").focus();$("meja").placeholder="Isi nomor meja dulu";return}
+  var t=0,txt="*Pesanan Meja "+m+"*\n",nm=$("nama").value.trim();
+  if(nm)txt+="Nama: "+nm+"\n";txt+="\n";
+  cart.forEach(function(l,i){t+=l.q*l.p;txt+=(i+1)+". "+l.q+"x "+l.n+" - "+rp(l.q*l.p)+"\n";if(l.note)txt+="   Catatan: "+l.note+"\n"});
+  txt+="\n*Total: "+rp(t)+"*";
+  var a=document.createElement("a");a.href="https://wa.me/"+WA+"?text="+encodeURIComponent(txt);a.target="_blank";a.rel="noopener";
+  document.body.appendChild(a);a.click();a.remove();
+};
+var si=0;setInterval(function(){var s=$("slides");if(!s.matches(":active")){si=(si+1)%3;s.scrollTo({left:si*(s.children[0].offsetWidth+12),behavior:"smooth"})}},3800);
+tabs();list();lines();
+</script>
+</body>
+</html>
